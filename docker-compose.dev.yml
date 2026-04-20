@@ -1,0 +1,35 @@
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: ./apps/api/Dockerfile
+      target: builder
+    env_file: .env
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./apps/api:/app/apps/api
+    command: npm --workspace apps/api run dev
+
+  web:
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile
+      target: builder
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./apps/web:/app/apps/web
+    command: npm --workspace apps/web run dev -- --host 0.0.0.0 --port 5173
+
+  nginx:
+    profiles: ["disabled"]
+

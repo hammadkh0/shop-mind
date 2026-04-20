@@ -1,0 +1,8 @@
+{
+  "name": "shop-mind",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}
+
